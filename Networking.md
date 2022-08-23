@@ -44,6 +44,8 @@ These are sent from server to client, and serve to inform connected clients of e
 **Server instructions to the client**
 * Player back in the game - PlayerSpawn (happens after a death of some kind, the server has spawned the player and now the client should resume play)
   * Parameters - x, y, status
+* Client should render a message - ShowMessage
+  * Parameters - message, type (middle screen, "chat" window, or other?)
 
 **Entity existence and location**
 * An entity in the game has spawned - EntitySpawned
