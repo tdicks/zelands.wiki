@@ -37,11 +37,15 @@ part modifiers are loosely based off of the manufacturer spesific quirks (see de
 
 ## Critical hit workings:
 
-### critical hit formula: (BaseDamage x 2) x (1 + critcal_bonuses)
+### critical hit formula: 
+
+formula = (BaseDamage x 2) x (1 + critcal_bonuses)
+
 weapon level bonuses are calculated as part of the BaseDamage (pre-add)
 critical_bonuses calculated from weapon parts and character bonuses (post add)
 
-eg: a lvl 5 Judicium Sniper (base damage of 10) with Judicium Barrel and Grip: 10 x 1.25 per level (compounded) (1.25 x (1.25 x (1.25 x (1.25 x (1.25 x 10))))) = 30.51 (30 BaseDamage [rounded down using !math.floor])
+eg: a lvl 5 Judicium Sniper (base damage of 10) with Judicium Barrel and Grip: 10 x 1.25 per level (compounded)
+ (1.25 x (1.25 x (1.25 x (1.25 x (1.25 x 10))))) = 30.51 (30 BaseDamage [rounded down using !math.floor])
 
 30 x 2 x (1 + 0.5 + 0.2 + 0.1) = critcal hit of 108 (around 3.5x BaseDamage)
 
