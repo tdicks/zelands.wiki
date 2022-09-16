@@ -40,21 +40,13 @@ this will be handled by a preset formular which will need to closely align with 
 contained within items.py which is called when the items is first spawned it works as follows:
 
 `self.stat_increase_per_lvl = {
-
             'damage+': 1.25,
-
             'fire_rate': 1, # does not increase by level only increased by 'body' part modifiers
-
             'accuracy+': 0.1, 
- 
             'clip_count+': 0.5,
-
             'reload_time': 1, # does not increase only increased by 'clip' part modifiers
-
             'total_ammo+': 2,
-
             'crit_damage_modifier': 1 # only increased by certain weapon parts
-
             }`
 
 this may need to be put into data_stores,py and utilize a library in a library structure so that level increases are different per weapon type. (SMG, Assault rifle ,etc) then use:
