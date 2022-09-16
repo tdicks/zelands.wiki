@@ -33,21 +33,39 @@ part modifiers are loosely based off of the manufacturer spesific quirks (see de
       * damage
       * reload time
 
+### level and rarity increases:
+
+this will be handled by a preset formular which will need to closely align with monster scalling to prevent weapons out DPS'ing enemies or doing little to no damage to them relative to thier health pool.
+
+contained within items.py which is called when the items is first spawned it works as follows:
+`self.stat_increase_per_lvl = {
+            'damage+': 1.25,
+            'fire_rate': 1, # does not increase by level only increased by 'body' part modifiers
+            'accuracy+': 0.1,  
+            'clip_count+': 0.5,
+            'reload_time': 1, # does not increase only increased by 'clip' part modifiers
+            'total_ammo+': 2,
+            'crit_damage_modifier': 1 # only increased by certain weapon parts
+            }`
+this may need to be put into data_stores,py and utilize a library in a library structure so that level increases are different per weapon type. (SMG, Assault rifle ,etc) then use:
+`self.statincrease_per_level = lvl_modifier['SMG']`
+
 ***
 
 ## Critical hit workings:
 
 ### critical hit formula: 
 
-formula = (BaseDamage x 2) x (1 + critcal_bonuses)
+`formula = (BaseDamage x 2) x (1 + critcal_bonuses)`
 
 weapon level bonuses are calculated as part of the BaseDamage (pre-add)
 critical_bonuses calculated from weapon parts and character bonuses (post add)
 
 eg: a lvl 5 Judicium Sniper (base damage of 10) with Judicium Barrel and Grip: 10 x 1.25 per level (compounded)
- (1.25 x (1.25 x (1.25 x (1.25 x (1.25 x 10))))) = 30.51 (30 BaseDamage [rounded down using !math.floor])
 
-30 x 2 x (1 + 0.5 + 0.2 + 0.1) = critcal hit of 108 (around 3.5x BaseDamage)
+`crit = (1.25 x (1.25 x (1.25 x (1.25 x (1.25 x 10))))) = 30.51 (30 BaseDamage [rounded down using !math.floor])`
+
+`30 x 2 x (1 + 0.5 + 0.2 + 0.1) = critcal hit of 108 (around 3.5x BaseDamage)`
 
 the "1" is always used in the post-add to keep bonuses positive otherwise multiplying by 0.x would decrease damage and if there are no additional bonuses from parts, the damage is multiplied by 1 (no change)
 
