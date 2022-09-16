@@ -18,4 +18,5 @@ and if there are no additional bonuses from parts, the damage is multiplied by 1
  - character stat (certain classes have a inherantly higher chance/percentage)
  - weapon stat (possibly more likely with snipers/pistols. less likely with rockets and quick-fire weapons)
  - based off enemy stat (crit damage chance as a percentage !if random.randint(1,100) in Range(1,20): [20% chance]  )
+ - based of hit box location (head shot, heart shot, whatever (would require multiple hitboxes per sprite)
 """
