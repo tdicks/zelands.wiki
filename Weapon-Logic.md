@@ -1,1 +1,1 @@
-a Place for all things weapons
+A place for all things weapons
