@@ -1,5 +1,40 @@
 A place for all things weapons
 
+## Manufacturer Descriptions
+
+* Dickshot = Massive weapons that break apart, room clearing type weapons like the BFG, high RISKvsREWARD
+
+* Judicium = Few shots big damage / Jakobs, Judicium parts will have additional Crit bonus
+
+* Elidia = Tech/organic with DoT, probably quicker firing that other manus 
+ 
+* DaBoom = TORGUE basically, slow fire rate to balance the AoE damage from the weapons
+
+***
+
+## Item stats:
+
+### base stats:
+Base stats are stored in data_stores.py one for each weapon type. these wil;l be the lowest possible values for any weapon, however, part modifiers
+may reduce these values further but consider base stats a level 1 white weapon.
+
+
+### part modifiers:
+
+part modifiers are loosely based off of the manufacturer spesific quirks (see descriptions above) these add or reduces various elements based off of the particular part which has been modified for example: 
+   a barrel modification will effect:
+      * accuracy
+      * damage
+      * bullet speed
+      * barrel count (how many bullets are fired with each shot)
+
+   where as the body modification effects:
+      * fire rate
+      * damage
+      * reload time
+
+***
+
 ## Critical hit workings:
 
 ### critical hit formula: (BaseDamage x 2) x (1 + critcal_bonuses)
@@ -14,10 +49,12 @@ the "1" is always used in the post-add to keep bonuses positive otherwise multip
 
 ### ¿how do we trigger critical hits?
 
-*  purely random chance !random.randint(1,40) % 9 == 0:
-*  character stat (certain classes have a inherantly higher chance/percentage)
-*  weapon stat (possibly more likely with snipers/pistols. less likely with rockets and quick-fire weapons)
-*  based off enemy stat (crit damage chance as a percentage !if random.randint(1,100) in Range(1,20): [20% chance] )
-*  based off of hit-marker location [headshot, heartshot, etc .. weak points basically) (would required multiple hitboexes per sprite)
-*  based of "back attack" : if the enemy if facing the other direction then hits from behind = crit 
+   *  purely random chance !random.randint(1,40) % 9 == 0:
+   *  character stat (certain classes have a inherantly higher chance/percentage)
+   *  weapon stat (possibly more likely with snipers/pistols. less likely with rockets and quick-fire weapons)
+   *  based off enemy stat (crit damage chance as a percentage !if random.randint(1,100) in Range(1,20): [20% chance] )
+   *  based off of hit-marker location [headshot, heartshot, etc .. weak points basically) (would required multiple hitboexes per sprite)
+   *  based of "back attack" : if the enemy if facing the other direction then hits from behind = crit 
+
+***
 
